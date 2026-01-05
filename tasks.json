@@ -1,0 +1,31 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"type": "cmake",
+			"label": "CMake: build",
+			"command": "build",
+			"targets": [
+				"all"
+			],
+			"preset": "Debug",
+			"group": "build",
+			"problemMatcher": [],
+			"detail": "CMake template build task"
+		},
+		{
+			"label": "Build & Flash Binary",
+			"type": "shell",
+			"command": "${env:CUBE_BUNDLE_PATH}/programmer/2.21.0/bin/STM32_Programmer_CLI",
+			"args": [
+				"-c",
+				"port=SWD",
+				"-w",
+				"${command:cmake.launchTargetPath}",
+				"-v"
+			],
+			"dependsOn": "CMake: build",
+			"problemMatcher": []
+		}
+	]
+}

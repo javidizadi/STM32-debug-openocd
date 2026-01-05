@@ -1,0 +1,44 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Build & Debug(OpenOCD)",
+            "cwd": "${workspaceFolder}",
+            "type": "cortex-debug",
+            "executable": "${command:cmake.launchTargetPath}",
+            "request": "launch",
+            "servertype": "openocd",
+            "serverpath": "openocd",
+            "configFiles": [
+                "debug.cfg"
+            ],
+            "serverArgs": [
+                "-d3"
+            ],
+            "device": "STM32F103C8Tx",
+            "runToEntryPoint": "main",
+            // "svdFile": "${config:STM32VSCodeExtension.cubeCLT.path}/STMicroelectronics_CMSIS_SVD/STM32U083.svd",
+            "showDevDebugOutput": "raw",
+            "preLaunchTask": "Build & Flash Binary"
+        },
+        {
+            "name": "Debug(OpenOCD)",
+            "cwd": "${workspaceFolder}",
+            "type": "cortex-debug",
+            "executable": "${command:cmake.launchTargetPath}",
+            "request": "launch",
+            "servertype": "openocd",
+            "serverpath": "openocd",
+            "configFiles": [
+                "debug.cfg"
+            ],
+            "serverArgs": [
+                "-d3"
+            ],
+            "device": "STM32F103C8Tx",
+            "runToEntryPoint": "main",
+            // "svdFile": "${config:STM32VSCodeExtension.cubeCLT.path}/STMicroelectronics_CMSIS_SVD/STM32U083.svd",
+            "showDevDebugOutput": "raw",
+        }
+    ]
+}
